@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="An animated night sky that counts down to 2027, then greets the new year. Fireworks spell the words, the full greeting shines and fades, and a double tap launches a glowing paper sky lantern with a New Year wish.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="sky" role="img" aria-label="Happy New Year 2027"></canvas>
+<div id="rise" aria-hidden="true"><div id="scale"><div id="glow"></div><svg id="lamp" viewBox="0 0 200 310">
+<defs>
+<radialGradient id="light" gradientUnits="userSpaceOnUse" cx="100" cy="255" r="250"><stop offset="0" stop-color="#fffbe0"/><stop offset=".22" stop-color="#ffd36a"/><stop offset=".5" stop-color="#ff8c24"/><stop offset=".78" stop-color="#d9480f"/><stop offset="1" stop-color="#86240a"/></radialGradient>
+<linearGradient id="side"><stop offset="0" stop-color="#2a0500" stop-opacity=".65"/><stop offset=".3" stop-color="#2a0500" stop-opacity="0"/><stop offset=".72" stop-color="#2a0500" stop-opacity="0"/><stop offset="1" stop-color="#2a0500" stop-opacity=".7"/></linearGradient>
+<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".045 .025" numOctaves="4" result="n"/><feDiffuseLighting in="n" surfaceScale="2.2" lighting-color="#fff"><feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting></filter>
+<path id="body" d="M52 262C40 215 10 165 12 100C14 40 52 10 100 10S186 40 188 100C190 165 160 215 148 262Q100 276 52 262Z"/>
+<clipPath id="cut"><use href="#body"/></clipPath>
+</defs>
+<use href="#body" fill="url(#light)"/>
+<g clip-path="url(#cut)">
+<rect width="200" height="290" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".55"/>
+<rect width="200" height="290" fill="url(#side)"/>
+<g fill="none" stroke="#7a2608" stroke-opacity=".35" stroke-width="1.2"><path d="M100 10Q60 120 78 270M100 10Q140 120 122 270"/><path d="M22 120Q55 132 70 118M176 150Q150 160 132 148M58 205Q88 214 104 200"/></g>
+</g>
+<ellipse cx="100" cy="263" rx="48" ry="10" fill="#ffcf6b"/>
+<path d="M52 263L148 263M100 253L100 273" stroke="#4a2a10" stroke-width="1"/>
+<ellipse cx="100" cy="263" rx="48" ry="10" fill="none" stroke="#8a5a24" stroke-width="3"/>
+<g id="flame"><path d="M100 236C112 250 114 266 100 270C86 266 88 250 100 236Z" fill="#ffb02e"/><path d="M100 249C106 257 107 266 100 268C93 266 94 257 100 249Z" fill="#fffef0"/></g>
+<rect x="92" y="267" width="16" height="7" rx="2" fill="#3b2210"/>
+</svg></div></div>
+<div id="wish" aria-live="polite"></div>
+<p id="sound">Tap once to turn sound on</p>
+<div id="count" hidden><div id="year" aria-label="2026 to 2027"><span>2</span><span>0</span><span>2</span><span id="cube"><b>6</b><b>7</b></span></div><div id="clock" role="timer"></div></div>
+<p id="hint">Double-tap to launch the lantern</p>
+<script src="js/script.js"></script>
+</body>
+</html>
